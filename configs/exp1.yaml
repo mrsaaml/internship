@@ -1,0 +1,62 @@
+# configs/exp1.yaml: frozen experiment plan for B5, week 2
+# Frozen on 14-Dec-2026. Change only with a new file (exp2.yaml) so results stay traceable.
+
+experiment: exp1
+task: B5
+intern: SM
+question: >
+  How many calibration windows per gesture (k) does a lightweight model need on a new
+  subject, compared with training from scratch and with a source-only model?
+
+dataset:
+  name: NinaPro DB5
+  exercise: A
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  gestures: 12            # labels 1-12, rest (label 0) dropped
+  channels: 16
+  fs_hz: 200
+  reference: Pizzolato et al., PLOS ONE, 2017
+  data_card: docs/data_card.md
+
+windowing:
+  window_ms: 200
+  stride_ms: 100
+  pure_windows_only: true   # one gesture label and one repetition per window
+
+features: [MAV, RMS, WL, ZC]   # per channel, 64 per window
+
+protocol:
+  split: leave_one_subject_out
+  split_unit: repetition        # calibration and test windows come from different repetitions
+  calibration:
+    ks: [1, 3, 5, 10]           # calibration windows per gesture
+    cal_repetitions: [1, 2]
+    test_repetitions: [3, 4, 5, 6]
+
+seeds: [0, 1, 2, 3, 4]
+
+models:
+  svm_rbf:
+    C: 10
+    gamma: scale
+    train_cap: 6000             # random subsample of training windows (speed)
+  rf:
+    n_estimators: 100
+  fewshot_rf:
+    n_estimators: 60
+    source_cap: 6000
+    cal_weight: 20              # to be swept in week 2
+
+methods_compared: [source_only, scratch, source_plus_cal]
+
+metrics: [accuracy, macro_f1]
+
+outputs:
+  baseline_csv: results/baseline.csv
+  fewshot_csv: results/fewshot_v0.csv
+  csv_columns: [task, model, metric, value, seed, subject]
+
+week2_plan:
+  - per_subject_feature_normalization
+  - cal_weight_sweep: [1, 5, 20, 50]
+  - cnn_1d_small
