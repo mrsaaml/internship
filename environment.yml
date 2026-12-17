@@ -1,0 +1,14 @@
+name: b5-emg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - jupyter
+  - pip
+  - pip:
+      - torch
