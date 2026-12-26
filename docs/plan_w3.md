@@ -19,7 +19,7 @@ Which TinyML-relevant changes (smaller model, fewer bits, shorter window) keep t
 ## Variants (one factor at a time, to keep the number of runs small)
 | Factor | Values |
 |---|---|
-| A. Model size | n_estimators 5, 10, 20, 60; max_depth 6, 10, none |
+| A. Model size | n_estimators 5, 10, 20, 60; max_depth 6, 8, none |
 | B. Feature bit-width | float, 8, 6, 4 bits (uniform quantization of normalized features) |
 | C. Window length | 100, 200, 400 ms (stride = half window) |
 | D. Feature ablation (optional) | drop one of MAV, RMS, WL, ZC |
