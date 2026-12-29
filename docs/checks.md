@@ -1,4 +1,4 @@
-# Checks (updated 25-Dec-2026)
+# Checks (updated 29-Dec-2026)
 
 Task B5, few-shot cross-subject calibration for EMG. Experiments: `notebooks/01_baseline.ipynb`, `02_main_1.ipynb`, `03_exp2.ipynb`, `04_ablation.ipynb`; statistics: `03_stats.ipynb`. Frozen plan: `configs/exp1.yaml`; week 3 plan: `docs/plan_w3.md`.
 
@@ -18,7 +18,9 @@ Task B5, few-shot cross-subject calibration for EMG. Experiments: `notebooks/01_
 - [x] `n_nodes` and `ms_per_window` are stored as extra metrics in `ablation_*.csv` (they are not fractions)
 
 ## Statistics (week 3)
-- [x] Seeds are averaged per subject; exact paired Wilcoxon test over 10 subjects, 95% bootstrap interval, Holm correction inside each family (Q1-Q3, H1-H3, exploratory E1)
+- [x] Seeds are averaged per subject; exact paired Wilcoxon test over 10 subjects; mean difference, standard deviation, minimum and maximum across subjects are reported (`results/stats_tests.csv`)
+- [x] Holm correction separately for each metric and inside each hypothesis: H1 (3 tests), H2 (9 tests), H3 (9 tests)
+- [x] The paired tests in `03_exp2.ipynb` are exploratory and not corrected for multiple comparisons
 - [x] With 10 subjects the smallest possible two-sided p-value is 0.00195; non-significant results do not prove equality
 
 ## Reproducibility
